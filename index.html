@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -54,12 +55,14 @@
       </div>
       <div id="custom-section" class="hidden space-y-3 pt-2 border-t border-slate-700/60">
         <div class="text-xs font-bold text-sky-400">تعديل نسب الأهداف المخصصة (%):</div>
-        <div class="grid grid-cols-5 gap-1.5 text-center dir-ltr">
+        <div class="grid grid-cols-4 gap-1.5 text-center dir-ltr">
           <div><span class="block text-[10px] text-gray-400 mb-1">هدف 1</span><input type="number" step="any" id="c_t1" value="2.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
           <div><span class="block text-[10px] text-gray-400 mb-1">هدف 2</span><input type="number" step="any" id="c_t2" value="4.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
           <div><span class="block text-[10px] text-gray-400 mb-1">هدف 3</span><input type="number" step="any" id="c_t3" value="6.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
           <div><span class="block text-[10px] text-gray-400 mb-1">هدف 4</span><input type="number" step="any" id="c_t4" value="10.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
-          <div><span class="block text-[10px] text-gray-400 mb-1">الرئيسي</span><input type="number" step="any" id="c_tl" value="15.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
+          <div><span class="block text-[10px] text-gray-400 mb-1">هدف 5</span><input type="number" step="any" id="c_tl" value="15.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
+          <div><span class="block text-[10px] text-gray-400 mb-1">هدف 6</span><input type="number" step="any" id="c_t6" value="20.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
+          <div><span class="block text-[10px] text-gray-400 mb-1">هدف 7</span><input type="number" step="any" id="c_t7" value="30.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
         </div>
         <div class="text-xs font-bold text-rose-400 pt-1">تعديل وقف الخسارة (%):</div>
         <div class="grid grid-cols-2 gap-3 dir-ltr">
@@ -122,6 +125,8 @@
         t3: parseFloat(document.getElementById('c_t3').value) || 0,
         t4: parseFloat(document.getElementById('c_t4').value) || 0,
         tl: parseFloat(document.getElementById('c_tl').value) || 0,
+        t6: parseFloat(document.getElementById('c_t6').value) || 0,
+        t7: parseFloat(document.getElementById('c_t7').value) || 0,
         sl_candle: parseFloat(document.getElementById('c_sl_candle').value) || 0,
         sl_instant: parseFloat(document.getElementById('c_sl_instant').value) || 0,
         name: 'نمط مخصص'
@@ -141,9 +146,38 @@
       const t3 = smartFormat(entryPriceInput * (1 + rates.t3 / 100));
       const t4 = smartFormat(entryPriceInput * (1 + rates.t4 / 100));
       const tl = smartFormat(entryPriceInput * (1 + rates.tl / 100));
+      const t6 = smartFormat(entryPriceInput * (1 + rates.t6 / 100));
+      const t7 = smartFormat(entryPriceInput * (1 + rates.t7 / 100));
       const sl_candle = smartFormat(entryPriceInput * (1 - rates.sl_candle / 100));
       const sl_instant = smartFormat(entryPriceInput * (1 - rates.sl_instant / 100));
-      const template = `**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**\n      الساعي للكريبتو ★★★ alsay_co\n**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**\n\n🪙 العملة : \`${symbol}\`\n🕰 وقت الدخول : الآن \n🔷 منطقة الدخول : \`${entryMin}\` - \`${entryMax}\`\n\nــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ\n🎯 الاهداف :\nــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ\n🥉الهدف الاول  (+${rates.t1.toFixed(1)}%) »» \`${t1}\`\n🥈 الهدف الثاني (+${rates.t2.toFixed(1)}%) »» \`${t2}\`\n🥇 الهدف الثالث (+${rates.t3.toFixed(1)}%) »» \`${t3}\`\n🏆 الهدف الرابع  (+${rates.t4.toFixed(1)}%) »» \`${t4}\`\n🚀 الهدف الاخير (+${rates.tl.toFixed(1)}%) »» \`${tl}\`\n\nــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ\n🚫 وقف الخسارة :\nــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ\n🕯 إغلاق شمعة 4H عند (-${rates.sl_candle.toFixed(1)}%) »» \`${sl_candle}\`\n🚧 وقف خسارة لحظي (-${rates.sl_instant.toFixed(1)}%) »» \`${sl_instant}\`\n\n**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**\n        **✨ نسأل الله التوفيق للجميع ✨**\n**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**`;
+      const template = `**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**
+      الساعي للكريبتو ★★★ alsay_co
+**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**
+
+🪙 العملة : \`${symbol}\`
+🕰 وقت الدخول : الآن 
+🔷 منطقة الدخول : \`${entryMin}\` - \`${entryMax}\`
+
+ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
+🎯 الاهداف :
+ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
+🥉الهدف الاول  (+${rates.t1.toFixed(1)}%) »» \`${t1}\`
+🥈 الهدف الثاني (+${rates.t2.toFixed(1)}%) »» \`${t2}\`
+🥇 الهدف الثالث (+${rates.t3.toFixed(1)}%) »» \`${t3}\`
+🏆 الهدف الرابع  (+${rates.t4.toFixed(1)}%) »» \`${t4}\`
+🚀 الهدف الخامس (+${rates.tl.toFixed(1)}%) »» \`${tl}\`
+🌟 الهدف السادس (+${rates.t6.toFixed(1)}%) »» \`${t6}\`
+💎 الهدف السابع (+${rates.t7.toFixed(1)}%) »» \`${t7}\`
+
+ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
+🚫 وقف الخسارة :
+ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
+🕯 إغلاق شمعة 4H عند (-${rates.sl_candle.toFixed(1)}%) »» \`${sl_candle}\`
+🚧 وقف خسارة لحظي (-${rates.sl_instant.toFixed(1)}%) »» \`${sl_instant}\`
+
+**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**
+        **✨ نسأل الله التوفيق للجميع ✨**
+**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**`;
       document.getElementById('outputTemplate').innerText = template;
       document.getElementById('modeBadge').innerText = rates.name;
       document.getElementById('resultCard').classList.remove('hidden');
@@ -166,5 +200,4 @@
     }
   </script>
 </body>
-  </html>
-  
+</html>
