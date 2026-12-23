@@ -65,8 +65,7 @@
           <div><span class="block text-[10px] text-gray-400 mb-1">هدف 7</span><input type="number" step="any" id="c_t7" value="30.0" class="tg-input w-full p-1.5 text-xs text-center rounded-lg font-bold"></div>
         </div>
         <div class="text-xs font-bold text-rose-400 pt-1">تعديل وقف الخسارة (%):</div>
-        <div class="grid grid-cols-2 gap-3 dir-ltr">
-          <div><span class="block text-[10px] text-gray-400 mb-1">إغلاق شمعة (-)</span><input type="number" step="any" id="c_sl_candle" value="3.5" class="tg-input w-full p-2 text-xs text-center rounded-lg font-bold"></div>
+        <div class="grid grid-cols-1 gap-3 dir-ltr">
           <div><span class="block text-[10px] text-gray-400 mb-1">وقف لحظي (-)</span><input type="number" step="any" id="c_sl_instant" value="5.0" class="tg-input w-full p-2 text-xs text-center rounded-lg font-bold"></div>
         </div>
       </div>
@@ -127,7 +126,6 @@
         tl: parseFloat(document.getElementById('c_tl').value) || 0,
         t6: parseFloat(document.getElementById('c_t6').value) || 0,
         t7: parseFloat(document.getElementById('c_t7').value) || 0,
-        sl_candle: parseFloat(document.getElementById('c_sl_candle').value) || 0,
         sl_instant: parseFloat(document.getElementById('c_sl_instant').value) || 0,
         name: 'نمط مخصص'
       };
@@ -139,8 +137,12 @@
       if (isNaN(entryPriceInput) || entryPriceInput <= 0) { alert('الرجاء إدخال سعر دخول صحيح'); return; }
       const symbol = symbolInput.toUpperCase();
       const rates = getRates();
+
       const entryMin = smartFormat(entryPriceInput * 0.99);
-      const entryMax = smartFormat(entryPriceInput * 1.01);
+      const entryMax = currentMode === 'custom'
+        ? smartFormat(entryPriceInput)
+        : smartFormat(entryPriceInput * 1.01);
+
       const t1 = smartFormat(entryPriceInput * (1 + rates.t1 / 100));
       const t2 = smartFormat(entryPriceInput * (1 + rates.t2 / 100));
       const t3 = smartFormat(entryPriceInput * (1 + rates.t3 / 100));
@@ -150,8 +152,12 @@
       const t6 = currentMode === 'custom' ? smartFormat(entryPriceInput * (1 + rates.t6 / 100)) : null;
       const t7 = currentMode === 'custom' ? smartFormat(entryPriceInput * (1 + rates.t7 / 100)) : null;
 
-      const sl_candle = smartFormat(entryPriceInput * (1 - rates.sl_candle / 100));
-      const sl_instant = smartFormat(entryPriceInput * (1 - rates.sl_instant / 100));
+      const sl_candle = currentMode !== 'custom'
+        ? smartFormat(entryPriceInput * (1 - rates.sl_candle / 100))
+        : null;
+
+      const slBasePrice = currentMode === 'custom' ? entryPriceInput * 0.99 : entryPriceInput;
+      const sl_instant = smartFormat(slBasePrice * (1 - rates.sl_instant / 100));
 
       const template = `**ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**
       الساعي للكريبتو ★★★ alsay_co
@@ -175,8 +181,8 @@ ${currentMode === 'custom' ? `🌟 الهدف السادس (+${rates.t6.toFixed(
 ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
 🚫 وقف الخسارة :
 ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
-🕯 إغلاق شمعة 4H عند (-${rates.sl_candle.toFixed(1)}%) »» \`${sl_candle}\`
-🚧 وقف خسارة لحظي (-${rates.sl_instant.toFixed(1)}%) »» \`${sl_instant}\`
+${currentMode !== 'custom' ? `🕯 إغلاق شمعة 4H عند (-${rates.sl_candle.toFixed(1)}%) »» \`${sl_candle}\`
+` : ''}🚧 وقف خسارة لحظي (-${rates.sl_instant.toFixed(1)}%) »» \`${sl_instant}\`
 
 **ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ**
         **✨ نسأل الله التوفيق للجميع ✨**
